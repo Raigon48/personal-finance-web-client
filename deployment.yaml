@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: personal-finance-client
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: personal-finance-client
+  template:
+    metadata:
+      labels:
+        app: personal-finance-client
+    spec:
+      containers:
+        - name: personal-finance-client
+          image: personal-finance-client:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
